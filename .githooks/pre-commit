@@ -1,0 +1,29 @@
+#!/bin/sh
+# Blocks commits that would add personal data. Enable with:
+#   git config core.hooksPath .githooks
+# Scans the staged versions of the files about to be committed.
+set -e
+root=$(git rev-parse --show-toplevel)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+echo "$files" | while IFS= read -r f; do
+  mkdir -p "$tmp/$(dirname "$f")"
+  git show ":$f" > "$tmp/$f" 2>/dev/null || true
+done
+cd "$root"
+uv run --quiet python - "$tmp" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, "scripts")
+import check_no_pii as c
+tmp = Path(sys.argv[1])
+paths = [str(p.relative_to(tmp)) for p in tmp.rglob("*") if p.is_file()]
+found = c.scan_paths(tmp, paths, c.ROOT / "pii_denylist.txt", c.ROOT / "profile.local.md")
+for f in found:
+    print(f"PII: {f.path}:{f.line} [{f.rule}]", file=sys.stderr)
+if found:
+    print("pre-commit: personal data detected. Commit blocked.", file=sys.stderr)
+    sys.exit(1)
+PY

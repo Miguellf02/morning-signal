@@ -125,7 +125,11 @@ def _run(opts: RunOptions, report: RunReport) -> int:
             archive.recent_headlines(entries),
             decision.local_date,
         )
-        briefing = generate_briefing(prompt, result.candidates, opts.runner or claude_cli_runner())
+        briefing = generate_briefing(
+            prompt,
+            result.candidates,
+            opts.runner or claude_cli_runner(model=os.environ.get("MORNING_SIGNAL_MODEL") or None),
+        )
     report.headline, report.url = briefing.headline, str(briefing.url)
     log("chosen", headline=briefing.headline, url=str(briefing.url), source=briefing.source)
 

@@ -1,0 +1,91 @@
+name: daily briefing
+
+on:
+  schedule:
+    # GitHub cron is UTC-only. One of these lands at ~07:45 Central European time in
+    # winter (06:45 UTC) and the other in summer (05:45 UTC); the guard drops the extra one.
+    - cron: '45 5 * * *'
+    - cron: '45 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Bypass the time / already-sent guard
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRIEFING_TZ: ${{ vars.BRIEFING_TZ }}
+      MORNING_SIGNAL_MODEL: ${{ vars.MORNING_SIGNAL_MODEL }}
+      FORCE: ${{ inputs.force && '--force' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Refuse the paid API key
+        # ANTHROPIC_API_KEY outranks CLAUDE_CODE_OAUTH_TOKEN, so its mere presence would
+        # silently switch billing to the paid API. Fail before anything else runs.
+        env:
+          ANTHROPIC_API_KEY_FROM_SECRETS: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "${ANTHROPIC_API_KEY:-}" ] || [ -n "${ANTHROPIC_API_KEY_FROM_SECRETS:-}" ]; then
+            echo "::error::ANTHROPIC_API_KEY is set. Remove it; this workflow uses CLAUDE_CODE_OAUTH_TOKEN only."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - uses: astral-sh/setup-uv@v10
+
+      - name: Install dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Guard (local time >= 07:00 and not yet sent today)
+        id: guard
+        run: uv run --no-dev python -m morning_signal guard $FORCE
+
+      - uses: actions/setup-node@v7
+        if: steps.guard.outputs.proceed == 'true'
+        with:
+          node-version: '22'
+
+      - name: Install Claude Code
+        if: steps.guard.outputs.proceed == 'true'
+        run: npm i -g @anthropic-ai/claude-code && claude --version
+
+      - name: Run pipeline
+        if: steps.guard.outputs.proceed == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          PROFILE_MD: ${{ secrets.PROFILE_MD }}
+        # The guard already passed in this job; --force avoids a second, racy time check.
+        run: uv run --no-dev python -m morning_signal run --force
+
+      - name: Commit archive
+        if: steps.guard.outputs.proceed == 'true'
+        # Also keeps the repo active: GitHub disables cron on repos idle for 60 days.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add archive/
+          if git diff --cached --quiet; then
+            echo "Nothing to archive."
+            exit 0
+          fi
+          git commit -m "archive: $(date -u +%F)"
+          git pull --rebase --quiet
+          git push

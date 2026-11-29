@@ -17,6 +17,9 @@ def _cmd_guard(force: bool) -> int:
     """Decide whether today's run should proceed; emit `proceed=` for GitHub Actions."""
     decision = guard.check(datetime.now(UTC), archive.read_entries(config.SENT_LOG), force=force)
     print(f"proceed={'true' if decision.proceed else 'false'}  # {decision.reason}")
+    if not decision.proceed and (summary := os.environ.get("GITHUB_STEP_SUMMARY")):
+        with Path(summary).open("a", encoding="utf-8") as fh:
+            fh.write(f"## ☀️ morning-signal\n\n**Skipped:** {decision.reason}\n")
     if output := os.environ.get("GITHUB_OUTPUT"):
         with Path(output).open("a", encoding="utf-8") as fh:
             fh.write(f"proceed={'true' if decision.proceed else 'false'}\n")
