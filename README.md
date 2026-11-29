@@ -86,7 +86,7 @@ uv run ruff check . && uv run mypy && uv run pytest
 
 **UTC cron + DST guard.** GitHub cron only speaks UTC, and Central European time shifts between UTC+1 and UTC+2. The workflow fires at both 05:45 and 06:45 UTC. A guard proceeds only if local time is ≥ 07:00 and nothing has been sent for today's *local* date. In winter the early run is too early; in summer the late run finds today already sent. Result: one email at ~07:45 all year. It also absorbs GitHub's occasional cron delays.
 
-**The 60-day inactivity gotcha.** GitHub disables scheduled workflows on public repos with no activity for 60 days. The daily archive commit (as `github-actions[bot]`) keeps the repo active indefinitely.
+**The 60-day inactivity gotcha.** GitHub disables scheduled workflows on public repos with no activity for 60 days. The daily archive commit keeps the repo active indefinitely.
 
 **Profile-as-secret privacy design.** The repo is public, but the person it's for isn't:
 - The profile lives only in the `PROFILE_MD` secret (or a gitignored `profile.local.md`) and is injected into the public prompt template at runtime via `{{PROFILE}}`.

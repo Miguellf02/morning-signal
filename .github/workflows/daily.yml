@@ -79,8 +79,8 @@ jobs:
         if: steps.guard.outputs.proceed == 'true'
         # Also keeps the repo active: GitHub disables cron on repos idle for 60 days.
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
           git add archive/
           if git diff --cached --quiet; then
             echo "Nothing to archive."
