@@ -1,0 +1,8 @@
+[
+  {"publishedAt": "2026-03-01T00:00:00.000Z", "title": "AgentBench 2", "summary": "A benchmark.",
+   "paper": {"id": "2603.00001", "upvotes": 42, "submittedOnDailyAt": "2026-03-09T08:00:00.000Z"}},
+  {"publishedAt": "2026-03-01T00:00:00.000Z", "title": "Tiny Paper", "summary": "Small.",
+   "paper": {"id": "2603.00002", "upvotes": 3, "submittedOnDailyAt": "2026-03-09T08:00:00.000Z"}},
+  {"publishedAt": "2026-01-01T00:00:00.000Z", "title": "Stale Paper", "summary": "Old.",
+   "paper": {"id": "2601.00003", "upvotes": 99, "submittedOnDailyAt": "2026-01-02T08:00:00.000Z"}}
+]

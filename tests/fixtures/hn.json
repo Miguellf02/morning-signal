@@ -1,0 +1,8 @@
+{"hits": [
+  {"objectID": "1", "title": "Building reliable LLM agents with MCP", "url": "https://example.com/mcp-agents", "points": 320, "num_comments": 120, "created_at_i": 1773100800},
+  {"objectID": "2", "title": "Show HN: My new keyboard", "url": "https://example.com/keyboard", "points": 500, "num_comments": 50, "created_at_i": 1773100800},
+  {"objectID": "3", "title": "Evals are the new unit tests for AI", "url": null, "points": 90, "num_comments": 40, "created_at_i": 1773104400},
+  {"objectID": "4", "title": "LLM inference on a budget", "url": "https://example.com/low-points", "points": 10, "num_comments": 1, "created_at_i": 1773104400},
+  {"objectID": "5", "title": "Old AI story", "url": "https://example.com/old", "points": 900, "num_comments": 400, "created_at_i": 1772000000},
+  {"objectID": "6", "title": "Maintaining a plain old library", "url": "https://example.com/maintain", "points": 300, "num_comments": 10, "created_at_i": 1773100800}
+]}

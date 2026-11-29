@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Example AI Blog</title>
+<item><title>How we evaluate tool-using agents</title><link>https://blog.example.com/evals?utm_source=rss</link>
+<description>&lt;p&gt;A &lt;b&gt;deep dive&lt;/b&gt; into agent evals.&lt;/p&gt;</description>
+<pubDate>Mon, 09 Mar 2026 22:00:00 GMT</pubDate></item>
+<item><title>Ancient post</title><link>https://blog.example.com/ancient</link>
+<description>Old.</description><pubDate>Mon, 02 Feb 2026 10:00:00 GMT</pubDate></item>
+<item><title>No date post</title><link>https://blog.example.com/nodate</link></item>
+<item><title>Second fresh post</title><link>https://blog.example.com/second</link>
+<pubDate>Mon, 09 Mar 2026 12:00:00 GMT</pubDate></item>
+</channel></rss>

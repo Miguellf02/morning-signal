@@ -1,0 +1,43 @@
+# Candidate sources. Each one fails independently (logged, then skipped).
+# kinds: hn (Algolia API) | rss (RSS/Atom) | hf_papers (Hugging Face Daily Papers JSON)
+lookback_hours: 36
+max_candidates: 40
+
+sources:
+  - kind: hn
+    name: Hacker News
+    min_points: 60
+    limit: 10
+    keywords: [AI, LLM, LLMs, GPT, Claude, Anthropic, OpenAI, Gemini, DeepMind, Llama,
+               Mistral, DeepSeek, Qwen, agent, agents, agentic, MCP, "Model Context Protocol",
+               RAG, eval, evals, inference, fine-tuning, embeddings, transformer, transformers,
+               "machine learning", "neural network", "coding assistant", Copilot, Cursor,
+               "Claude Code", Codex, prompt, prompting, "tool use", "language model"]
+
+  # arXiv: top few only (the feeds are huge and ordered by announcement).
+  - {kind: rss, name: arXiv cs.AI, url: "https://rss.arxiv.org/rss/cs.AI", limit: 2}
+  - {kind: rss, name: arXiv cs.CL, url: "https://rss.arxiv.org/rss/cs.CL", limit: 2}
+  - {kind: rss, name: arXiv cs.LG, url: "https://rss.arxiv.org/rss/cs.LG", limit: 2}
+
+  - {kind: rss, name: Hugging Face Blog, url: "https://huggingface.co/blog/feed.xml", limit: 3}
+  - {kind: hf_papers, name: Hugging Face Daily Papers, limit: 3}
+
+  # Labs. Anthropic and Meta AI publish no official RSS; these are community-maintained
+  # scraped feeds (github.com/Olshansk/rss-feeds). Swap them if they go stale.
+  - {kind: rss, name: Anthropic News, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", limit: 3}
+  - {kind: rss, name: Anthropic Engineering, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml", limit: 3}
+  - {kind: rss, name: OpenAI, url: "https://openai.com/news/rss.xml", limit: 4}
+  - {kind: rss, name: Google DeepMind, url: "https://deepmind.google/blog/rss.xml", limit: 3}
+  - {kind: rss, name: Meta AI, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml", limit: 3}
+
+  # Writers and newsletters.
+  - {kind: rss, name: Simon Willison, url: "https://simonwillison.net/atom/entries/", limit: 3}
+  - {kind: rss, name: Latent Space, url: "https://www.latent.space/feed", limit: 2}
+  - {kind: rss, name: Import AI, url: "https://importai.substack.com/feed", limit: 2}
+  - {kind: rss, name: The Batch, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_the_batch.xml", limit: 2}
+
+  # Cloud + enterprise.
+  - {kind: rss, name: AWS Machine Learning Blog, url: "https://aws.amazon.com/blogs/machine-learning/feed/", limit: 3}
+
+  # AI in finance.
+  - {kind: rss, name: Finextra AI, url: "https://www.finextra.com/rss/channel.aspx?channel=ai", limit: 4}
