@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ b.headline }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f1ea;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ b.why_you|truncate(140) }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f1ea;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border-radius:12px;">
+<tr><td style="padding:28px 28px 8px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <p style="margin:0 0 14px 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9a6b1f;">☀️ Morning Signal · {{ day }}</p>
+  <h1 style="margin:0 0 8px 0;font-size:24px;line-height:1.25;color:#1d1b18;font-weight:700;">
+    <a href="{{ b.url }}" style="color:#1d1b18;text-decoration:none;">{{ b.headline }}</a>
+  </h1>
+  <p style="margin:0 0 22px 0;font-size:13px;color:#6b665e;">{{ b.source }} · <a href="{{ b.url }}" style="color:#9a6b1f;">Read the original →</a></p>
+</td></tr>
+
+<tr><td style="padding:0 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <div style="background:#fbf6ea;border-left:4px solid #d9a441;border-radius:6px;padding:14px 16px;margin:0 0 22px 0;">
+    <p style="margin:0 0 6px 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9a6b1f;">Why this matters to you</p>
+    <p style="margin:0;font-size:16px;line-height:1.55;color:#1d1b18;">{{ b.why_you }}</p>
+  </div>
+</td></tr>
+
+<tr><td style="padding:0 28px;font-family:Georgia,'Times New Roman',serif;">
+  {% for para in paragraphs %}<p style="margin:0 0 14px 0;font-size:17px;line-height:1.65;color:#2b2925;">{{ para }}</p>{% endfor %}
+</td></tr>
+
+<tr><td style="padding:8px 28px 0 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <div style="background:#eef4ee;border-radius:6px;padding:14px 16px;margin:0 0 22px 0;">
+    <p style="margin:0 0 6px 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2f6b3a;">Try this week</p>
+    <p style="margin:0;font-size:16px;line-height:1.55;color:#1d1b18;">{{ b.takeaway }}</p>
+  </div>
+</td></tr>
+
+{% if b.also_worth_a_look %}
+<tr><td style="padding:0 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <p style="margin:0 0 8px 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b665e;">Also worth a look</p>
+  {% for link in b.also_worth_a_look %}
+  <p style="margin:0 0 12px 0;font-size:15px;line-height:1.5;color:#2b2925;">
+    <a href="{{ link.url }}" style="color:#1d1b18;font-weight:600;">{{ link.title }}</a><br>
+    <span style="color:#6b665e;">{{ link.one_liner }}</span>
+  </p>
+  {% endfor %}
+</td></tr>
+{% endif %}
+
+<tr><td style="padding:10px 28px 6px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <p style="margin:0 0 10px 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b665e;">English corner</p>
+  {% for p in b.english_corner %}
+  <div style="border:1px solid #ece7dc;border-radius:6px;padding:12px 14px;margin:0 0 10px 0;">
+    <p style="margin:0 0 4px 0;font-size:16px;color:#1d1b18;"><strong>{{ p.term }}</strong> <span style="color:#6b665e;">: {{ p.meaning }}</span></p>
+    <p style="margin:0;font-size:15px;line-height:1.5;color:#4a463f;font-style:italic;">“{{ p.example }}”</p>
+  </div>
+  {% endfor %}
+</td></tr>
+
+<tr><td style="padding:16px 28px 26px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <p style="margin:0;font-size:12px;line-height:1.5;color:#9b968c;">Picked for you from {{ n_candidates }} fresh items by morning-signal.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

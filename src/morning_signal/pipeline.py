@@ -12,6 +12,7 @@ import httpx
 
 from morning_signal import archive, config, guard
 from morning_signal.collect import collect_all, make_client
+from morning_signal.config import SmtpSettings, SourcesFile
 from morning_signal.llm import (
     ClaudeRunner,
     assert_no_api_key,
@@ -20,6 +21,8 @@ from morning_signal.llm import (
     generate_briefing,
 )
 from morning_signal.log import log, reset_timings, stage, timings
+from morning_signal.render import render
+from morning_signal.send import SmtpFactory, send
 
 
 @dataclass
@@ -44,6 +47,9 @@ class RunOptions:
     client: httpx.Client | None = None
     archive_dir: Path = config.ARCHIVE_DIR
     out_dir: Path = config.OUT_DIR
+    smtp: SmtpSettings | None = None
+    sources: SourcesFile | None = None
+    smtp_factory: SmtpFactory | None = None
 
 
 def write_step_summary(report: RunReport) -> None:
@@ -103,7 +109,9 @@ def _run(opts: RunOptions, report: RunReport) -> int:
 
     with stage("collect"):
         client = opts.client or make_client()
-        result = collect_all(client, config.load_sources(), now, archive.sent_urls(entries))
+        result = collect_all(
+            client, opts.sources or config.load_sources(), now, archive.sent_urls(entries)
+        )
     report.sources_ok, report.sources_failed = result.ok_sources, result.failed_sources
     report.candidates = len(result.candidates)
     if not result.candidates:
@@ -121,13 +129,33 @@ def _run(opts: RunOptions, report: RunReport) -> int:
     report.headline, report.url = briefing.headline, str(briefing.url)
     log("chosen", headline=briefing.headline, url=str(briefing.url), source=briefing.source)
 
+    with stage("render"):
+        email = render(briefing, decision.local_date, len(result.candidates))
+
     if opts.dry_run:
-        with stage("render"):
-            opts.out_dir.mkdir(parents=True, exist_ok=True)
-            out = opts.out_dir / "briefing.json"
-            out.write_text(json.dumps(briefing.model_dump(mode="json"), indent=2), "utf-8")
-        log("dry_run_written", path=str(out))
+        # out/ is gitignored: personalized content stays on this machine.
+        opts.out_dir.mkdir(parents=True, exist_ok=True)
+        (opts.out_dir / "email.html").write_text(email.html, encoding="utf-8")
+        (opts.out_dir / "email.txt").write_text(
+            f"Subject: {email.subject}\n\n{email.text}", "utf-8"
+        )
+        (opts.out_dir / "briefing.json").write_text(
+            json.dumps(briefing.model_dump(mode="json"), indent=2, ensure_ascii=False), "utf-8"
+        )
+        log("dry_run_written", dir=str(opts.out_dir))
         report.status = "dry-run"
         return 0
 
-    raise NotImplementedError("Sending lands in the next milestone")
+    with stage("send"):
+        send(
+            email,
+            opts.smtp or config.load_smtp_settings(require_credentials=True),
+            opts.smtp_factory,
+        )
+    log("email_sent")
+
+    with stage("archive"):
+        md_path = archive.append(archive.to_entry(briefing, decision.local_date), opts.archive_dir)
+    log("archived", path=str(md_path))
+    report.status = "sent"
+    return 0

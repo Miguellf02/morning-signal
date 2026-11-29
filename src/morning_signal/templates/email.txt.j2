@@ -1,0 +1,24 @@
+☀️ MORNING SIGNAL · {{ day }}
+
+{{ b.headline }}
+{{ b.source }} · {{ b.url }}
+
+WHY THIS MATTERS TO YOU
+{{ b.why_you }}
+
+{% for para in paragraphs %}{{ para }}
+
+{% endfor -%}
+TRY THIS WEEK
+{{ b.takeaway }}
+{% if b.also_worth_a_look %}
+ALSO WORTH A LOOK
+{% for link in b.also_worth_a_look %}- {{ link.title }}: {{ link.one_liner }}
+  {{ link.url }}
+{% endfor %}{% endif %}
+ENGLISH CORNER
+{% for p in b.english_corner %}- {{ p.term }}: {{ p.meaning }}
+  "{{ p.example }}"
+{% endfor %}
+--
+Picked for you from {{ n_candidates }} fresh items by morning-signal.
