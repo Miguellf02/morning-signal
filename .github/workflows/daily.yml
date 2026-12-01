@@ -2,11 +2,9 @@ name: daily briefing
 
 on:
   schedule:
-    # GitHub cron is UTC-only. One of these lands at ~07:45 Central European time in
-    # winter (06:45 UTC) and the other in summer (05:45 UTC); the guard drops the extra one.
-    - cron: '45 5 * * *'
-    - cron: '45 6 * * *'
-    - cron: '15 7 * * *'  # backup if GitHub drops the 06:45 run
+    # GitHub's cron can fire hours late, so it runs every hour. A run that starts in the
+    # 5.5 h before 07:45 local waits for it (job `wait`); the guard lets one run send.
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -21,14 +19,33 @@ concurrency:
   group: daily
   cancel-in-progress: false
 
+env:
+  BRIEFING_TZ: ${{ vars.BRIEFING_TZ }}
+  MORNING_SIGNAL_MODEL: ${{ vars.MORNING_SIGNAL_MODEL }}
+  FORCE: ${{ inputs.force && '--force' || '' }}
+
 jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    outputs:
+      go: ${{ steps.plan.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --frozen --no-dev
+      - name: Wait for 07:45 local if it is close
+        id: plan
+        run: uv run --no-dev python -m morning_signal wait $FORCE
+
   brief:
+    needs: wait
+    if: needs.wait.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      BRIEFING_TZ: ${{ vars.BRIEFING_TZ }}
-      MORNING_SIGNAL_MODEL: ${{ vars.MORNING_SIGNAL_MODEL }}
-      FORCE: ${{ inputs.force && '--force' || '' }}
     steps:
       - uses: actions/checkout@v7
         with:

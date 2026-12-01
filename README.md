@@ -11,7 +11,7 @@ Most AI newsletters rank by what's loudest. morning-signal ranks by what's *usef
 
 ```mermaid
 flowchart LR
-    A[⏰ GitHub Actions cron<br/>05:45 + 06:45 UTC] --> B{Guard<br/>≥07:00 local?<br/>not sent today?}
+    A[⏰ GitHub Actions cron<br/>hourly] --> W[Wait<br/>until 07:45 local<br/>if within 5.5 h] --> B{Guard<br/>≥07:00 local?<br/>not sent today?}
     B -- no --> Z[exit 0]
     B -- yes --> C[collect<br/>Python, free<br/>HN · arXiv · HF · labs · blogs]
     C --> D[(candidates<br/>≤40, deduped)]
@@ -84,7 +84,7 @@ uv run ruff check . && uv run mypy && uv run pytest
 
 **Archive-based dedupe.** `archive/sent.jsonl` is the only state. It drives URL dedupe (normalized: scheme, `www.`, trailing slash and `utm_*` are ignored), the "already sent today" guard, and the "last 7 headlines" anti-repeat context. No database.
 
-**UTC cron + DST guard.** GitHub cron only speaks UTC, and Central European time shifts between UTC+1 and UTC+2. The workflow fires at both 05:45 and 06:45 UTC. A guard proceeds only if local time is ≥ 07:00 and nothing has been sent for today's *local* date. In winter the early run is too early; in summer the late run finds today already sent. Result: one email at ~07:45 all year. It also absorbs GitHub's occasional cron delays.
+**Late cron, exact send time.** GitHub's cron is UTC-only and best-effort: on a new repo, scheduled runs arrived up to 13 hours late. So the workflow fires every hour, and a first `wait` job decides: if 07:45 local is less than 5.5 hours away it sleeps until then; if it has passed it goes now; otherwise it exits in seconds. The guard then lets exactly one run send (local time ≥ 07:00 and nothing archived for today's local date), the concurrency group queues the rest, and each run checks out the latest `main` so a queued run sees the archive commit of the one before it. The wait is computed in UTC, so it stays correct across the CET/CEST switch.
 
 **The 60-day inactivity gotcha.** GitHub disables scheduled workflows on public repos with no activity for 60 days. The daily archive commit keeps the repo active indefinitely.
 

@@ -9,10 +9,10 @@ Choices made where the spec was ambiguous or silent. Each entry: **decision**, *
 - **Why:** A city-specific zone name in a public repo would reveal where the owner lives. `CET` follows the same EU DST rules as every Central European city, so behaviour is identical.
 - **Change it:** Set the repo variable `BRIEFING_TZ` (e.g. `Europe/Lisbon`). If the UTC offset differs from Central European time, also adjust the two cron lines in `daily.yml`.
 
-### 2. The guard runs as its own step, before Node and Claude Code are installed
-- **Decision:** `python -m morning_signal guard` writes `proceed=true|false` to `$GITHUB_OUTPUT`. Later steps are skipped when it's `false`. The pipeline step then runs with `--force`.
-- **Why:** The redundant cron run each day finishes in seconds without installing Node or Claude Code. `--force` on the second step avoids a racy second time check within the same job.
-- **Change it:** Remove the `if:` conditions in `daily.yml` and drop `--force` from the run step to let the pipeline's built-in guard decide.
+### 2. Hourly cron + a `wait` job instead of two fixed crons
+- **Decision:** `daily.yml` runs every hour (`17 * * * *`). A first job (`python -m morning_signal wait`) sleeps until 07:45 local if that is at most 5.5 hours away, goes immediately if 07:45 has passed, and otherwise exits. The second job (guard, Claude Code, pipeline, archive) only runs when the first says `go`. It checks out the latest `main`, so a run queued behind another sees that run's archive commit.
+- **Why:** GitHub's scheduled runs are best-effort. On this repo they arrived 11 to 13 hours late, and the original 05:45/06:45 UTC crons sent nothing in the morning. Firing hourly gives GitHub many chances to start a run during the night, and the wait turns any early start into an on-time send. Extra runs cost seconds of free runner time on a public repo; duplicates are prevented by the guard and the concurrency group.
+- **Change it:** `SEND_AT` and `MAX_WAIT` in `src/morning_signal/guard.py` (keep `MAX_WAIT` below the wait job's `timeout-minutes: 345`), and the cron line in `daily.yml`.
 
 ## Collection
 

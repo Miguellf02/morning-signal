@@ -65,3 +65,53 @@ def test_timezone_override(monkeypatch: pytest.MonkeyPatch) -> None:
     # 06:45 UTC in January is 06:45 in Lisbon (UTC+0): too early there.
     monkeypatch.setenv("BRIEFING_TZ", "Europe/Lisbon")
     assert not check(_utc(WINTER_DAY, 6, 45), []).proceed
+
+
+# --- wait_plan: hourly crons + wait step ---------------------------------------
+
+from datetime import timedelta  # noqa: E402
+
+from morning_signal.guard import MAX_WAIT, wait_plan  # noqa: E402
+
+
+def test_wait_in_window_sleeps_until_send_time_winter() -> None:
+    plan = wait_plan(_utc(WINTER_DAY, 3, 45))  # 04:45 local, 3 h before 07:45
+    assert plan.go
+    assert plan.sleep_seconds == timedelta(hours=3).total_seconds()
+
+
+def test_wait_in_window_summer() -> None:
+    plan = wait_plan(_utc(SUMMER_DAY, 4, 15))  # 06:15 local
+    assert plan.go
+    assert plan.sleep_seconds == timedelta(hours=1, minutes=30).total_seconds()
+
+
+def test_after_send_time_goes_now() -> None:
+    plan = wait_plan(_utc(WINTER_DAY, 9, 0))  # 10:00 local
+    assert plan.go and plan.sleep_seconds == 0
+
+
+def test_too_early_to_wait_exits() -> None:
+    plan = wait_plan(_utc(WINTER_DAY, 0, 30))  # 01:30 local, 6h15 before
+    assert not plan.go
+
+
+def test_evening_goes_now_and_guard_decides() -> None:
+    # 22:00 local is "past 07:45" for today: it goes now, and the guard decides if
+    # today's email is still missing.
+    plan = wait_plan(_utc(WINTER_DAY, 21, 0))
+    assert plan.go and plan.sleep_seconds == 0
+
+
+def test_wait_never_exceeds_max() -> None:
+    for minute in range(0, 24 * 60, 7):
+        plan = wait_plan(_utc(WINTER_DAY, 0, 0) + timedelta(minutes=minute))
+        assert plan.sleep_seconds <= MAX_WAIT.total_seconds()
+
+
+def test_wait_correct_across_spring_dst_change() -> None:
+    # 29 March 2026: clocks jump 02:00 -> 03:00 local. 00:30 UTC is 01:30 CET;
+    # 07:45 CEST is 05:45 UTC, so the real gap is 5h15m, not 6h15m.
+    plan = wait_plan(datetime(2026, 3, 29, 0, 30, tzinfo=UTC))
+    assert plan.go
+    assert plan.sleep_seconds == timedelta(hours=5, minutes=15).total_seconds()
