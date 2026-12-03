@@ -2,3 +2,4 @@
 {"date":"2026-11-30","headline":"Keep the agent out of the hot loop: it fixed 731 of 1,677 workflow failures","url":"https://arxiv.org/abs/2611.34958","source":"arXiv cs.CL"}
 {"date":"2026-12-01","headline":"IBM's CUGA: Tool-Calling Mode and Shortlisting Drove Most of Its Enterprise Agent Gains","url":"https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra","source":"Hugging Face Blog"}
 {"date":"2026-12-02","headline":"Freehand: one bash tool and a 200-word prompt beat Claude Code and Codex at half the cost","url":"https://huggingface.co/papers/2612.02442","source":"Hugging Face Daily Papers"}
+{"date":"2026-12-03","headline":"ext: agents write harness policies, but a Z3 verifier gates them, eBPF-style","url":"https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/","source":"Hacker News"}
