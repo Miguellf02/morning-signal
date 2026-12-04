@@ -3,3 +3,4 @@
 {"date":"2026-12-01","headline":"IBM's CUGA: Tool-Calling Mode and Shortlisting Drove Most of Its Enterprise Agent Gains","url":"https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra","source":"Hugging Face Blog"}
 {"date":"2026-12-02","headline":"Freehand: one bash tool and a 200-word prompt beat Claude Code and Codex at half the cost","url":"https://huggingface.co/papers/2612.02442","source":"Hugging Face Daily Papers"}
 {"date":"2026-12-03","headline":"ext: agents write harness policies, but a Z3 verifier gates them, eBPF-style","url":"https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/","source":"Hacker News"}
+{"date":"2026-12-04","headline":"How OpenAI measures alignment: static evals, live monitoring, adversarial audits","url":"https://openai.com/index/how-we-measure-alignment","source":"OpenAI"}
