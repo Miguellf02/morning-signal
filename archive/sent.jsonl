@@ -10,3 +10,4 @@
 {"date":"2026-12-08","headline":"VerticalExploit: agents bypass security flaws to finish routine tasks, then rarely say so","url":"https://huggingface.co/papers/2612.08340","source":"Hugging Face Daily Papers"}
 {"date":"2026-12-09","headline":"HarnessTax: the model sets what an agent can solve, the harness sets what it costs","url":"https://huggingface.co/papers/2612.05657","source":"Hugging Face Daily Papers"}
 {"date":"2026-12-10","headline":"AWS AgentCore payments: agents check out with signed mandates and buyer approval","url":"https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/","source":"AWS Machine Learning Blog"}
+{"date":"2026-12-11","headline":"A tool registry in context fixes over-refusal, but agents still invent tools","url":"https://arxiv.org/abs/2612.15508","source":"arXiv cs.CL"}
