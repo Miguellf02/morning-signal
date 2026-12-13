@@ -12,3 +12,4 @@
 {"date":"2026-12-10","headline":"AWS AgentCore payments: agents check out with signed mandates and buyer approval","url":"https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/","source":"AWS Machine Learning Blog"}
 {"date":"2026-12-11","headline":"A tool registry in context fixes over-refusal, but agents still invent tools","url":"https://arxiv.org/abs/2612.15508","source":"arXiv cs.CL"}
 {"date":"2026-12-12","headline":"Claude Managed Agents on Bedrock: Anthropic's agent loop, run inside your AWS account","url":"https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/","source":"AWS Machine Learning Blog"}
+{"date":"2026-12-13","headline":"Search smuggling: agents guess an answer, then search for pages that confirm it","url":"https://www.danshapiro.com/blog/2026/12/search-smuggling/","source":"Hacker News"}
