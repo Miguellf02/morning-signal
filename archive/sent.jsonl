@@ -14,3 +14,4 @@
 {"date":"2026-12-12","headline":"Claude Managed Agents on Bedrock: Anthropic's agent loop, run inside your AWS account","url":"https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/","source":"AWS Machine Learning Blog"}
 {"date":"2026-12-13","headline":"Search smuggling: agents guess an answer, then search for pages that confirm it","url":"https://www.danshapiro.com/blog/2026/12/search-smuggling/","source":"Hacker News"}
 {"date":"2026-12-14","headline":"Tool-selection benchmark puts the right tool first, and small models do worst there","url":"https://arxiv.org/abs/2612.17348","source":"arXiv cs.CL"}
+{"date":"2026-12-15","headline":"Programmatic Inference: the model writes its own validators and retries, with a trace","url":"https://huggingface.co/blog/ibm-research/programmatic-inference","source":"Hugging Face Blog"}
