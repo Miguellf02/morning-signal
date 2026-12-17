@@ -16,3 +16,4 @@
 {"date":"2026-12-14","headline":"Tool-selection benchmark puts the right tool first, and small models do worst there","url":"https://arxiv.org/abs/2612.17348","source":"arXiv cs.CL"}
 {"date":"2026-12-15","headline":"Programmatic Inference: the model writes its own validators and retries, with a trace","url":"https://huggingface.co/blog/ibm-research/programmatic-inference","source":"Hugging Face Blog"}
 {"date":"2026-12-16","headline":"Harbor, the Terminal-Bench team's eval framework, is becoming the standard for agent evals","url":"https://latent.space/p/harbor/","source":"Latent Space"}
+{"date":"2026-12-17","headline":"Trust in Depth: AWS puts agent guardrails outside the agent, not in the prompt","url":"https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/","source":"AWS Machine Learning Blog"}
