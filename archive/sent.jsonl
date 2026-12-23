@@ -22,3 +22,4 @@
 {"date":"2026-12-20","headline":"A formally verified parser still rejects valid code: the spec was the bug","url":"https://modulovalue.com/blog/bugs-in-a-verified-parser/","source":"Hacker News"}
 {"date":"2026-12-21","headline":"NVIDIA's NOCA: the model proposes, the runtime decides what a computer-use agent does","url":"https://arxiv.org/abs/2612.29645","source":"arXiv cs.AI"}
 {"date":"2026-12-22","headline":"Claude 5.6: same price, thinking always on, and some requests rerouted to 5.5","url":"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6","source":"Anthropic News"}
+{"date":"2026-12-23","headline":"Zuora turns production traces into RL training data for its incident-triage agent","url":"https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/","source":"AWS Machine Learning Blog"}
