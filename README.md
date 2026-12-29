@@ -1,8 +1,8 @@
-# ☀️ morning-signal
+# morning-signal
 
-**One AI story a day, picked for who you are and who you want to become, in your inbox before 08:00. Runs for €0.**
+An agent that reads the AI news every morning and emails me one story before 08:00. It runs on GitHub Actions and my existing Claude subscription, so it costs nothing extra.
 
-Most AI newsletters rank by what's loudest. morning-signal ranks by what's *useful to you*. Every morning it scouts ~17 sources, shortlists the best candidates, has Claude actually read them, and emails you the single item that best serves your trajectory. Each email comes with a plain-English explainer, one thing to try this week, and three professional English expressions taken from the article.
+It collects up to 40 candidates from about 17 sources, and Claude opens the most promising ones and picks one using a profile you write. The email explains the story in plain English, suggests one thing to try that week, and lists three English expressions from the article.
 
 <img src="docs/email.png" alt="Example morning-signal email" width="420">
 
@@ -12,7 +12,7 @@ Most AI newsletters rank by what's loudest. morning-signal ranks by what's *usef
 
 ```mermaid
 flowchart LR
-    A[⏰ GitHub Actions cron<br/>hourly] --> W[Wait<br/>until 07:45 local<br/>if within 5.5 h] --> B{Guard<br/>≥07:00 local?<br/>not sent today?}
+    A[GitHub Actions cron<br/>hourly] --> W[Wait<br/>until 07:45 local<br/>if within 5.5 h] --> B{Guard<br/>≥07:00 local?<br/>not sent today?}
     B -- no --> Z[exit 0]
     B -- yes --> C[collect<br/>Python, free<br/>HN · arXiv · HF · labs · blogs]
     C --> D[(candidates<br/>≤40, deduped)]
