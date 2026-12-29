@@ -4,8 +4,9 @@
 
 Most AI newsletters rank by what's loudest. morning-signal ranks by what's *useful to you*. Every morning it scouts ~17 sources, shortlists the best candidates, has Claude actually read them, and emails you the single item that best serves your trajectory. Each email comes with a plain-English explainer, one thing to try this week, and three professional English expressions taken from the article.
 
-<!-- Screenshot placeholder: replace with docs/email.png, e.g. ![Example email](docs/email.png) -->
-> 📸 *Email screenshot coming soon. Run `--dry-run` and open `out/email.html` to see one now.*
+<img src="docs/email.png" alt="Example morning-signal email" width="420">
+
+*Example email with made-up content. Run `--dry-run` and open `out/email.html` to see your own.*
 
 ## How it works
 
