@@ -28,3 +28,4 @@
 {"date":"2026-12-26","headline":"RSIBench: agents can improve their own harnesses, but only held-out evals prove it","url":"https://huggingface.co/papers/2612.41450","source":"Hugging Face Daily Papers"}
 {"date":"2026-12-27","headline":"Is Bash enough? A coding-agent eval drops read, write and edit tools","url":"https://ytimesy.com/blog/bash-only","source":"Hacker News"}
 {"date":"2026-12-28","headline":"Goodfire replays agent runs to test if a probe can see reward hacking coming","url":"https://latent.space/p/goodfire-2/","source":"Latent Space"}
+{"date":"2026-12-29","headline":"WEX gives nearly 6,500 people, and its agents, one identity-aware MCP gateway","url":"https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/","source":"AWS Machine Learning Blog"}
