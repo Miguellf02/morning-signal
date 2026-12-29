@@ -6,7 +6,7 @@ Most AI newsletters rank by what's loudest. morning-signal ranks by what's *usef
 
 <img src="docs/email.png" alt="Example morning-signal email" width="420">
 
-*Example email with made-up content. Run `--dry-run` and open `out/email.html` to see your own.*
+*An example email. The story is real and comes from [training-agent-mcp](https://github.com/Miguellf02/training-agent-mcp). Run `--dry-run` and open `out/email.html` to see your own.*
 
 ## How it works
 
