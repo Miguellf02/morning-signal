@@ -29,3 +29,4 @@
 {"date":"2026-12-27","headline":"Is Bash enough? A coding-agent eval drops read, write and edit tools","url":"https://ytimesy.com/blog/bash-only","source":"Hacker News"}
 {"date":"2026-12-28","headline":"Goodfire replays agent runs to test if a probe can see reward hacking coming","url":"https://latent.space/p/goodfire-2/","source":"Latent Space"}
 {"date":"2026-12-29","headline":"WEX gives nearly 6,500 people, and its agents, one identity-aware MCP gateway","url":"https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/","source":"AWS Machine Learning Blog"}
+{"date":"2026-12-30","headline":"Routing over 1,200 agents: a small model plus retrieval rivals frontier recall","url":"https://arxiv.org/abs/2612.45484","source":"arXiv cs.AI"}
