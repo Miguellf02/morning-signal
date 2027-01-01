@@ -31,3 +31,4 @@
 {"date":"2026-12-29","headline":"WEX gives nearly 6,500 people, and its agents, one identity-aware MCP gateway","url":"https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/","source":"AWS Machine Learning Blog"}
 {"date":"2026-12-30","headline":"Routing over 1,200 agents: a small model plus retrieval rivals frontier recall","url":"https://arxiv.org/abs/2612.45484","source":"arXiv cs.AI"}
 {"date":"2026-12-31","headline":"Agents edit model weights: better behaviour, but little evidence of new reasoning","url":"https://huggingface.co/papers/2612.44245","source":"Hugging Face Daily Papers"}
+{"date":"2027-01-01","headline":"Would your agent's audit log catch tampering? A compliance database put to the test","url":"https://arxiv.org/abs/2612.49247","source":"arXiv cs.AI"}
